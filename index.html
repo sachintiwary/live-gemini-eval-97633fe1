@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Temperature Converter</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 100%;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 24px;
+    color: #333;
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+  label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #555;
+  }
+  input[type="text"] {
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus {
+    border-color: #007BFF;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Temperature Converter</h1>
+  <div class="field-group">
+    <label for="celsius">Celsius (°C):</label>
+    <input type="text" id="celsius" placeholder="Enter Celsius" />
+  </div>
+  <div class="field-group">
+    <label for="fahrenheit">Fahrenheit (°F):</label>
+    <input type="text" id="fahrenheit" placeholder="Enter Fahrenheit" />
+  </div>
+</div>
+<script>
+  const celsiusInput = document.getElementById('celsius');
+  const fahrenheitInput = document.getElementById('fahrenheit');
+
+  let lastModified = null; // tracks which input was last changed
+
+  function isValidNumber(str) {
+    return /^-?\d*\.?\d*$/.test(str);
+  }
+
+  celsiusInput.addEventListener('input', () => {
+    if (lastModified === 'fahrenheit') return;
+    lastModified = 'celsius';
+
+    const celsiusVal = celsiusInput.value.trim();
+
+    if (!isValidNumber(celsiusVal) || celsiusVal === '' || celsiusVal === '-' || celsiusVal === '.' || celsiusVal === '-.') {
+      fahrenheitInput.value = '';
+      return;
+    }
+
+    const celsiusNum = parseFloat(celsiusVal);
+    if (isNaN(celsiusNum)) {
+      fahrenheitInput.value = '';
+      return;
+    }
+    const f = celsiusNum * 9/5 + 32;
+    fahrenheitInput.value = f.toFixed(2);
+  });
+
+  fahrenheitInput.addEventListener('input', () => {
+    if (lastModified === 'celsius') return;
+    lastModified = 'fahrenheit';
+
+    const fahrenheitVal = fahrenheitInput.value.trim();
+
+    if (!isValidNumber(fahrenheitVal) || fahrenheitVal === '' || fahrenheitVal === '-' || fahrenheitVal === '.' || fahrenheitVal === '-.') {
+      celsiusInput.value = '';
+      return;
+    }
+
+    const f = parseFloat(fahrenheitVal);
+    if (isNaN(f)) {
+      celsiusInput.value = '';
+      return;
+    }
+    const c = (f - 32) * 5/9;
+    celsiusInput.value = c.toFixed(2);
+  });
+</script>
+</body>
+</html>
